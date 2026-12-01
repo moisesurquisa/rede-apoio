@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conecta IFPI | Apoio emocional</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" href="/">Conecta<span>IFPI</span></a>
+    <span class="privacy">● Espaço anônimo e acolhedor</span>
+</header>
+
+<main class="container">
+    <section class="hero">
+        <div class="hero-copy">
+            <span class="eyebrow">VOCÊ NÃO PRECISA PASSAR POR TUDO SOZINHO</span>
+            <h1>Um espaço para <span>ser ouvido</span>.</h1>
+            <p>Um ambiente de acolhimento entre estudantes, com respeito, cuidado e privacidade.</p>
+            <a class="primary-button" href="#funcionalidades">Conhecer o espaço <span>→</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+            <div class="bubble bubble-one">Você importa.</div>
+            <div class="heart">♡</div>
+            <div class="bubble bubble-two">Um passo de cada vez.</div>
+        </div>
+    </section>
+
+    <section class="section" id="funcionalidades">
+        <div class="section-heading">
+            <span class="eyebrow">CONHEÇA AS FUNCIONALIDADES</span>
+            <h2>Como podemos ajudar hoje?</h2>
+            <p>Escolha um espaço para começar. Você pode usar as opções sem informar sua identidade.</p>
+        </div>
+
+        <div class="feature-grid">
+            <article class="feature-card featured">
+                <div class="feature-icon">☀</div>
+                <span class="card-tag">PARA COMEÇAR</span>
+                <h3>Check-in emocional</h3>
+                <p>Faça uma pausa e identifique como você está se sentindo neste momento.</p>
+                <button class="text-button" onclick="document.getElementById('checkin').scrollIntoView({behavior:'smooth'})">Fazer check-in →</button>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon">♡</div>
+                <h3>Conversa anônima</h3>
+                <p>Converse com outro estudante em um ambiente de respeito e acolhimento.</p>
+                <div class="button-stack">
+                    <a class="primary-button small" href="/conversa/estudante">Quero conversar</a>
+                    <a class="secondary-button small" href="/conversa/ouvinte">Quero acolher alguém</a>
+                </div>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon">✦</div>
+                <h3>Espaço de acolhimento</h3>
+                <p>Leia mensagens e pequenas sugestões para momentos difíceis.</p>
+                <a class="text-button" href="#acolhimento">Acessar conteúdo →</a>
+            </article>
+        </div>
+    </section>
+
+    <section class="checkin-section" id="checkin">
+        <div>
+            <span class="eyebrow">UM MOMENTO PARA VOCÊ</span>
+            <h2>Como você está se sentindo?</h2>
+            <p>Não existe resposta certa ou errada. Escolha a opção que mais combina com seu momento.</p>
+        </div>
+        <div class="checkin-box">
+            <label for="feeling">Neste momento, eu me sinto...</label>
+            <select id="feeling">
+                <option value="">Escolha uma opção</option>
+                <option value="bem">Bem / tranquilo(a)</option>
+                <option value="ansioso">Ansioso(a) / preocupado(a)</option>
+                <option value="cansado">Cansado(a) / sobrecarregado(a)</option>
+                <option value="triste">Triste / desanimado(a)</option>
+                <option value="confuso">Confuso(a) / não sei explicar</option>
+            </select>
+            <button class="primary-button" onclick="showCheckin()">Ver mensagem de acolhimento</button>
+            <p id="checkin-result" class="checkin-result" aria-live="polite"></p>
+            <small>Este check-in não é diagnóstico e sua escolha não é armazenada.</small>
+        </div>
+    </section>
+
+    <section class="section resources" id="acolhimento">
+        <div class="section-heading">
+            <span class="eyebrow">ESPAÇO DE ACOLHIMENTO</span>
+            <h2>Pequenas atitudes também importam.</h2>
+            <p>Algumas ideias simples que podem ajudar você a cuidar de si.</p>
+        </div>
+        <div class="resource-grid">
+            <article class="resource-card"><span>01</span><h3>Faça uma pausa</h3><p>Se possível, afaste-se por alguns minutos da atividade que está causando tensão.</p></article>
+            <article class="resource-card"><span>02</span><h3>Converse com alguém</h3><p>Procure uma pessoa de confiança. Você não precisa resolver tudo sozinho.</p></article>
+            <article class="resource-card"><span>03</span><h3>Respeite seu ritmo</h3><p>Reconheça seus limites e tente dividir tarefas grandes em etapas menores.</p></article>
+        </div>
+    </section>
+
+    <section class="help-banner">
+        <div>
+            <span class="eyebrow">PRECISA DE APOIO?</span>
+            <h2>Você merece ser ouvido com respeito.</h2>
+            <p>O CVV oferece apoio emocional gratuito pelo telefone 188, 24 horas por dia, e também pelo chat.</p>
+        </div>
+        <a href="https://www.cvv.org.br/" target="_blank" rel="noopener">Acessar CVV ↗</a>
+    </section>
+
+    <p class="disclaimer">O Conecta IFPI é um protótipo de acolhimento entre estudantes. Não substitui atendimento psicológico, médico ou serviços de emergência. Não compartilhe nome, endereço, telefone, matrícula ou outras informações pessoais no chat.</p>
+</main>
+
+<footer>Conecta IFPI · Projeto acadêmico · Hackathon de Programação</footer>
+<script>
+function showCheckin() {
+    const value = document.getElementById("feeling").value;
+    const result = document.getElementById("checkin-result");
+    const messages = {
+        bem: "Que bom que você está se sentindo bem. Aproveite esse momento e, se puder, compartilhe gentileza com alguém.",
+        ansioso: "Tente fazer uma pausa e organizar uma coisa de cada vez. Se a preocupação continuar, conversar com alguém de confiança pode ajudar.",
+        cansado: "Você também precisa de descanso. Respeite seus limites e procure apoio se estiver se sentindo sobrecarregado(a).",
+        triste: "Seus sentimentos merecem atenção. Você não precisa enfrentar esse momento sem apoio.",
+        confuso: "Tudo bem não saber explicar o que sente. Vá com calma e, se desejar, procure alguém de confiança para conversar."
+    };
+    result.textContent = messages[value] || "Escolha uma opção para receber uma mensagem de acolhimento.";
+}
+</script>
+</body>
+</html>

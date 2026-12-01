@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversa anônima | Conecta IFPI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="chat-page">
+<header class="topbar">
+    <a class="brand" href="/">Conecta<span>IFPI</span></a>
+    <a class="back-link" href="/">← Página inicial</a>
+</header>
+
+<main class="chat-container">
+    <section class="chat-heading">
+        <span class="eyebrow">CONVERSA ANÔNIMA</span>
+        <h1>{% if role == "estudante" %}Você pode falar. Estamos aqui para ouvir.{% else %}Sua escuta pode fazer diferença.{% endif %}</h1>
+        <p>{% if role == "estudante" %}Aguarde enquanto procuramos alguém disponível para acolher você.{% else %}Aguarde enquanto procuramos alguém que deseja conversar.{% endif %}</p>
+    </section>
+
+    <section class="chat-card">
+        <div class="chat-status" id="status">Conectando...</div>
+        <div class="messages" id="messages" aria-live="polite">
+            <div class="system-message">Lembre-se: não compartilhe informações pessoais. Trate a outra pessoa com respeito.</div>
+        </div>
+        <form id="message-form" class="message-form">
+            <input id="message-input" type="text" maxlength="1000" placeholder="Digite sua mensagem..." autocomplete="off" disabled>
+            <button class="primary-button" id="send-button" type="submit" disabled>Enviar</button>
+        </form>
+        <div id="feedback" class="feedback" aria-live="polite"></div>
+        <button class="end-button" id="end-button" type="button">Encerrar conversa</button>
+    </section>
+    <p class="chat-note">Se a situação envolver risco ou necessidade de ajuda profissional, procure um adulto de confiança ou um serviço especializado. O CVV atende pelo 188, gratuitamente, 24 horas por dia.</p>
+</main>
+
+<script>
+const ROLE = {{ role|tojson }};
+</script>
+<script src="{{ url_for('static', filename='chat.js') }}"></script>
+</body>
+</html>
